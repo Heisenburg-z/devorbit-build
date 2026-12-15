@@ -1,0 +1,31 @@
+name: Contribution opportunity
+description: Propose a task for a contributor
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and expected outcome
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: What counts as done
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Maintainer who will review
+    validations:
+      required: true
+  - type: dropdown
+    id: compensation
+    attributes:
+      label: Compensation
+      options:
+        - Volunteer open source
+        - Sponsored
+        - Paid
+    validations:
+      required: true
