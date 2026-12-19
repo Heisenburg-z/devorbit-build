@@ -2,6 +2,18 @@
 
 DevOrbit Build helps developers find open-source work, receive feedback, and show what they shipped. This repository contains the standalone Build web app and is the first project in its own directory.
 
+[Open the Build app](https://devorbit-build.vercel.app/) · [DevOrbit product case study](https://thapelo.devorbit.co.za/projects/devorbit)
+
+## Engineering overview
+
+This open-source Next.js and TypeScript application is a standalone part of the DevOrbit ecosystem. The core recruitment platform and its ASP.NET Core backend are separate private codebases.
+
+- **Developer workflow:** developers discover open-source projects and starter issues and can show what they shipped.
+- **Testable local development:** fixture-backed project screens work without a database or private repository access.
+- **Authentication boundary:** optional integration with DevOrbit sign-in uses short-lived signed grants and a host-only session.
+- **Quality checks:** lint, TypeScript type checking, automated tests and a production build.
+- **Contribution-ready:** documented development setup, contribution guidelines and MIT licence.
+
 ## Run locally
 
 Install Node.js 22.18 or later and use npm.
