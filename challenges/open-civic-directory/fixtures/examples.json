@@ -1,0 +1,74 @@
+{
+  "training": [
+    {
+      "text": "borrow books from a fiction collection",
+      "label": "library"
+    },
+    {
+      "text": "reading shelves and lending books",
+      "label": "library"
+    },
+    {
+      "text": "reference books and reading room",
+      "label": "library"
+    },
+    {
+      "text": "quiet desks for revision",
+      "label": "study"
+    },
+    {
+      "text": "group study tables for exam preparation",
+      "label": "study"
+    },
+    {
+      "text": "workspace with desks for learning",
+      "label": "study"
+    },
+    {
+      "text": "sort empty plastic and cans",
+      "label": "recycling"
+    },
+    {
+      "text": "recycle glass bottles and cardboard",
+      "label": "recycling"
+    },
+    {
+      "text": "collect paper and metal packaging",
+      "label": "recycling"
+    }
+  ],
+  "evaluation": [
+    {
+      "text": "books available to borrow",
+      "label": "library"
+    },
+    {
+      "text": "lending shelves with reading chairs",
+      "label": "library"
+    },
+    {
+      "text": "study desks for exam revision",
+      "label": "study"
+    },
+    {
+      "text": "quiet workspace for learning",
+      "label": "study"
+    },
+    {
+      "text": "glass and cardboard recycling",
+      "label": "recycling"
+    },
+    {
+      "text": "plastic packaging collection",
+      "label": "recycling"
+    },
+    {
+      "text": "music rehearsal hall",
+      "label": "unknown"
+    },
+    {
+      "text": "outdoor sports field",
+      "label": "unknown"
+    }
+  ]
+}
