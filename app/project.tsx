@@ -14,9 +14,9 @@ export default function ProjectPage() {
       <main className="container" id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="kicker"><span /> The open-source project</p>
+            <p className="kicker"><span /> Community infrastructure · optional contribution</p>
             <h1 id="hero-title">Build in public.<br />Show what<br className="desktop-break" /> you shipped.</h1>
-            <p className="hero-summary">Work on real open-source issues, get feedback from maintainers, and take evidence of your work into your next opportunity.</p>
+            <p className="hero-summary">Learn how this platform is built and explore voluntary contributions. Work on Build is entirely optional and is not a DevOrbit Solutions recruitment assessment.</p>
             <div className="actions">
               <a href="#contribute" className="button primary">Explore starter issues <ArrowDown size={17} aria-hidden /></a>
               {repo && <a href={repo} className="button outline"><Github size={18} aria-hidden /> View source</a>}
@@ -38,7 +38,7 @@ export default function ProjectPage() {
           <div className="section-head">
             <div>
               <h2 id="contribute-title">Find your first issue</h2>
-              <p>{repo ? "Start with a focused task on the app you’re using right now." : "Preview the first tasks planned for this project."}</p>
+              <p>{repo ? "These optional volunteer tasks maintain the community platform. For recruitment assessments, visit the separate assessment page." : "Preview the first tasks planned for this project."}</p>
             </div>
             {repo && <a className="text-link" href={`${repo}/issues`}>View GitHub issues <ArrowUpRight size={17} aria-hidden /></a>}
           </div>
