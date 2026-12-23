@@ -9,9 +9,10 @@ export function Header({ signedIn = false }: { signedIn?: boolean }) {
       <div className="container top-inner">
         <Link href="/" className="logo"><Orbit size={25} aria-hidden /> <span>DevOrbit<span className="logo-build"> Build</span></span></Link>
         <nav aria-label="Main navigation">
-          <Link href="/projects/devorbit-build">Project</Link>
-          <Link href="/#contribute">Contribute</Link>
-          {repo && <a href={repo}>GitHub <ArrowUpRight size={13} aria-hidden /></a>}
+          <Link href="/#projects">Projects</Link>
+          <Link href="/projects/submit">Post a project</Link>
+          <Link href="/assignments">Assessments</Link>
+          {repo && <a href={repo}>Source <ArrowUpRight size={13} aria-hidden /></a>}
         </nav>
         <Link href="/workspace" className="button nav-action">{signedIn ? "Workspace" : "Sign in"} <ArrowUpRight size={15} aria-hidden /></Link>
       </div>

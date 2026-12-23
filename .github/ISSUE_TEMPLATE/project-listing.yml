@@ -1,0 +1,78 @@
+name: Submit an open-source project
+description: Propose a public repository for the reviewed Build community directory
+title: "[Project listing]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **public GitHub issue**. Only share public project information. Do not include applicant information, CVs, credentials, private repository links or personal details. Listing is subject to review.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Public GitHub repository
+      description: Link to the root of a public repository.
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Project description
+      description: What does this project do? What kind of contributions are welcome?
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary track
+      options:
+        - Frontend
+        - Backend
+        - Full-stack
+        - AI/ML
+        - DevOps
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Technology stack
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Open-source license
+      description: State the license shown in the repository (for example, MIT or Apache-2.0).
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Public maintainer GitHub username
+    validations:
+      required: true
+  - type: input
+    id: contributing
+    attributes:
+      label: Contribution instructions
+      description: Link to the README or contributing guide in the same public repository.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I maintain this repository or have permission from its maintainers to list it.
+          required: true
+        - label: All information above is public, and I understand listings require review before publication.
+          required: true

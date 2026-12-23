@@ -4,8 +4,8 @@ import "@fontsource-variable/instrument-sans";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "DevOrbit Build — Show what you shipped",
-  description: "Find meaningful open-source work, get feedback from maintainers, and build a record of what you shipped.",
+  title: "DevOrbit Build — Open-source developer community",
+  description: "Discover community open-source projects, submit your repository, and explore separate skills assessments.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
