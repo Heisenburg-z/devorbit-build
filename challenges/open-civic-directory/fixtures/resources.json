@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r01",
+    "name": "Blue Finch Reading Room",
+    "city": "Johannesburg",
+    "category": "library",
+    "description": "A quiet fictional neighbourhood reading room with books to borrow.",
+    "stepFree": true
+  },
+  {
+    "id": "r02",
+    "name": "Cloud Lantern Study Hub",
+    "city": "Johannesburg",
+    "category": "study",
+    "description": "A fictional study desk area for individual or group learning.",
+    "stepFree": false
+  },
+  {
+    "id": "r03",
+    "name": "Paper Kite Collection Point",
+    "city": "Johannesburg",
+    "category": "recycling",
+    "description": "A fictional sorting point for clean paper and cardboard.",
+    "stepFree": true
+  },
+  {
+    "id": "r04",
+    "name": "Silver Fig Library",
+    "city": "Cape Town",
+    "category": "library",
+    "description": "A fictional lending library with reading tables and large-print books.",
+    "stepFree": true
+  },
+  {
+    "id": "r05",
+    "name": "Mountain Pencil Workspace",
+    "city": "Cape Town",
+    "category": "study",
+    "description": "A fictional shared space with study desks and quiet areas.",
+    "stepFree": true
+  },
+  {
+    "id": "r06",
+    "name": "Sea Glass Sorting Centre",
+    "city": "Cape Town",
+    "category": "recycling",
+    "description": "A fictional collection station for recyclable glass bottles.",
+    "stepFree": false
+  },
+  {
+    "id": "r07",
+    "name": "Golden Comet Book Corner",
+    "city": "Durban",
+    "category": "library",
+    "description": "A fictional reading centre with a small book collection.",
+    "stepFree": false
+  },
+  {
+    "id": "r08",
+    "name": "Bright Shell Study Lab",
+    "city": "Durban",
+    "category": "study",
+    "description": "A fictional study area with desks and group tables.",
+    "stepFree": true
+  },
+  {
+    "id": "r09",
+    "name": "Green Tern Recovery Station",
+    "city": "Durban",
+    "category": "recycling",
+    "description": "A fictional sorting station for empty metal cans and plastic.",
+    "stepFree": true
+  }
+]
