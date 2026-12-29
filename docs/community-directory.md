@@ -15,4 +15,4 @@ The initial listing is the public MIT-licensed Build infrastructure repository, 
 
 Use one short, isolated, synthetic exercise per invitation, around 90 minutes. Assessments are unpaid and candidates own their work. Send task instructions, a realistic time expectation, acceptance criteria, scoring rubric, and how to submit privately. Assess correctness, reasoning, basic tests, and ability to explain decisions. Never collect public applications or identifiable assessment results via the directory's public issue forms. No unpaid client or production deliverables; no promise of employment. Funded assignments must have payment and scope agreed separately.
 
-Existing optional shared DevOrbit sign-in is unchanged. No additional credentials are needed for the directory, which is curated in source rather than self-published immediately.
+Standalone Build sign-in is optional for browsing and submitting listings. No additional credentials are needed for the directory, which is curated in source rather than self-published immediately.

@@ -136,3 +136,15 @@ h1,h2,h3{font-family:var(--heading);margin:0;font-weight:780;letter-spacing:-.04
 @media(max-width:760px){.community-lanes,.issue-grid,.directory-filters{grid-template-columns:1fr}.community-lanes{gap:17px;padding-block:18px}.community-lanes article{padding:0 0 17px;border-right:0;border-bottom:1px solid var(--line)}.community-lanes article:last-child{padding-bottom:0}.inner-page{padding-block:25px 42px}.button{white-space:normal}.directory-count{margin-top:13px}.empty-directory .text-link{display:flex;margin:12px 0 0}.intro-panel .form-note{font-size:14px!important}}
 
 .assessment-actions{margin-top:18px}
+
+/* Independent Build account screens. */
+.workspace-card{width:min(100%,680px);min-width:0;overflow-wrap:anywhere}
+.workspace-card .kicker{margin:0 0 14px}
+.account-form{display:grid;gap:15px;max-width:440px}
+.account-form label{display:grid;gap:6px;font-weight:650;font-size:14px}
+.account-form input:not([type=hidden]){width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-weight:400;color:var(--ink);background:#fff}
+.account-form small{color:var(--muted);line-height:1.5}
+.account-form button{justify-self:start}
+.account-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:20px;font-size:14px;font-weight:650}
+.account-links a{text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.account-form button:disabled{opacity:.6;cursor:wait}

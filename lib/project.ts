@@ -21,8 +21,8 @@ export const opportunities = [
     done: "Every interactive element is reachable, the tab order follows the page, and keyboard focus is visible.",
   },
   {
-    title: "Document shared sign-in failures", description: "Help contributors understand what to check when a DevOrbit sign-in expires or the handoff cannot finish.",
+    title: "Document Build sign-in failures", description: "Help contributors understand what to check when a Build sign-in or email link expires.",
     category: "Testing", icon: "testing",
-    done: "Document the expected result and verified recovery steps for expired, cancelled, and mismatched sign-in attempts.",
+    done: "Document the expected result and verified recovery steps for expired email links, invalid sign-in attempts and unavailable authentication.",
   },
 ] as const;
