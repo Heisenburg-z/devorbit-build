@@ -34,3 +34,13 @@ test("submission goes to the specific public GitHub issue template, not an autom
   assert.equal(url.pathname, "/Heisenburg-z/devorbit-build/issues/new");
   assert.equal(url.searchParams.get("template"), "project-listing.yml");
 });
+
+test("OrbitChess is discoverable as a separate community project", () => {
+  const results = filterProjects(approvedProjects, "OrbitChess", "Full-stack");
+  assert.equal(results.length, 1);
+  assert.equal(results[0].repository, "https://github.com/Heisenburg-z/OrbitChess");
+  assert.equal(results[0].license, "MIT");
+  assert.notEqual(results[0].infrastructure, true);
+  assert.match(results[0].description, /Early development/);
+  assert.ok(filterProjects(approvedProjects, "WebRTC", "").includes(results[0]));
+});

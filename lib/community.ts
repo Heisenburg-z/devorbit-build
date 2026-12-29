@@ -25,6 +25,15 @@ export const approvedProjects: CommunityProject[] = [
     maintainer: "Heisenburg-z",
     infrastructure: true,
   },
+  {
+    name: "OrbitChess",
+    repository: "https://github.com/Heisenburg-z/OrbitChess",
+    description: "A community fork of Chessroulette developing chess-first live video matches. Early development: help with local setup, responsive design, matchmaking and safe media controls.",
+    category: "Full-stack",
+    stack: "React · Next.js · TypeScript · WebRTC · Movex",
+    license: "MIT",
+    maintainer: "Heisenburg-z",
+  },
 ];
 
 export function normalizeRepository(value: string): string | null {
