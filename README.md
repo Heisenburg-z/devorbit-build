@@ -10,7 +10,7 @@ This open-source Next.js and TypeScript application is a standalone part of the 
 
 - **Developer workflow:** developers discover open-source projects and starter issues and can show what they shipped.
 - **Testable local development:** fixture-backed project screens work without a database or private repository access.
-- **Authentication boundary:** optional integration with DevOrbit sign-in uses short-lived signed grants and a host-only session.
+- **Authentication boundary:** optional standalone Supabase Auth accounts, independent from DevOrbit Hiring.
 - **Quality checks:** lint, TypeScript type checking, automated tests and a production build.
 - **Contribution-ready:** documented development setup, contribution guidelines and MIT licence.
 
@@ -32,33 +32,12 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run test:auth-smoke
 ```
 
-## Shared DevOrbit sign-in
+## Standalone Build accounts
 
-Build uses DevOrbit's existing sign-in. Configure the DevOrbit web app's Build handoff routes and set the values described in [.env.example](.env.example). This is optional for UI development.
-
-| Build variable | Purpose |
-| --- | --- |
-| `BUILD_ORIGIN` | Canonical Build origin, for example `https://build.devorbit.co.za`. |
-| `DEVORBIT_ORIGIN` | Canonical DevOrbit origin, matching the issuer configured in the DevOrbit web app. |
-| `DEVORBIT_BUILD_PUBLIC_KEY` | Ed25519 public key, SPKI DER encoded as base64url. |
-| `BUILD_SESSION_SECRET` | At least 32 cryptographically random bytes encoded as base64url. Keep this server-side. |
-| `PROJECT_REPOSITORY_URL` | Public GitHub URL used for source and issue links. |
-
-Production origins must use HTTPS and share a registrable domain. The browser binds a short-lived signed DevOrbit grant to the Build sign-in attempt, then posts it back to Build. Build verifies the grant and creates a host-only session lasting up to 15 minutes or until the original DevOrbit session expires, whichever is sooner. Signing out of Build clears its session. DevOrbit keeps its own session.
-
-The DevOrbit web app uses `BUILD_ORIGIN`, `BUILD_ISSUER_ORIGIN`, and `BUILD_SIGN_IN_PRIVATE_KEY`. Generate both keys together and enter the values in the appropriate hosting environment. For localhost testing, use two ports on the same hostname. Provider sign-in also needs the existing DevOrbit OAuth provider setup.
-
-```sh
-node --input-type=module -e '
-import { generateKeyPairSync, randomBytes } from "node:crypto"
-const { publicKey, privateKey } = generateKeyPairSync("ed25519")
-console.log("DEVORBIT_BUILD_PUBLIC_KEY=" + publicKey.export({ type: "spki", format: "der" }).toString("base64url"))
-console.log("BUILD_SIGN_IN_PRIVATE_KEY=" + privateKey.export({ type: "pkcs8", format: "der" }).toString("base64url"))
-console.log("BUILD_SESSION_SECRET=" + randomBytes(32).toString("base64url"))
-'
-```
+Build uses its own Supabase project for email/password registration, verified email, sign-in, password recovery and host-only session cookies. It neither reads nor migrates Hiring users or credentials. Existing shared sessions are intentionally not accepted. Public pages and GitHub listing submission continue to work without Supabase configuration. See [the setup checklist](docs/build-auth.md) for the separate free project, SMTP, redirect URLs and verification steps.
 
 ## Contributing
 

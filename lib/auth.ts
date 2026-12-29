@@ -1,40 +1,30 @@
-import { createPublicKey } from "node:crypto";
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { readSession } from "./auth-crypto.ts";
+import { readAuthConfig, displayName } from "./auth-config";
 
-function getOrigin(raw: string | undefined) {
-  if (!raw) return null;
-  const url = new URL(raw);
-  const local = ["localhost", "127.0.0.1"].includes(url.hostname);
-  if (raw !== url.origin || (url.protocol !== "https:" && !(local && url.protocol === "http:"))) return null;
-  return url.origin;
-}
-
-export function authConfig() {
-  try {
-    const buildOrigin = getOrigin(process.env.BUILD_ORIGIN);
-    const devOrbitOrigin = getOrigin(process.env.DEVORBIT_ORIGIN);
-    const publicKey = process.env.DEVORBIT_BUILD_PUBLIC_KEY;
-    const sessionSecret = Buffer.from(process.env.BUILD_SESSION_SECRET ?? "", "base64url");
-    if (!buildOrigin || !devOrbitOrigin || buildOrigin === devOrbitOrigin || !publicKey || sessionSecret.length < 32) return null;
-    const verificationKey = createPublicKey({ key: Buffer.from(publicKey, "base64url"), format: "der", type: "spki" });
-    if (verificationKey.asymmetricKeyType !== "ed25519") return null;
-    const secure = buildOrigin.startsWith("https:");
-    const prefix = secure ? "__Host-" : "";
-    return {
-      buildOrigin, devOrbitOrigin, verificationKey, sessionSecret,
-      verifierCookie: `${prefix}build_verifier`,
-      sessionCookie: `${prefix}build_session`,
-      cookieOptions: { httpOnly: true, secure, sameSite: "lax" as const, path: "/" },
-    };
-  } catch {
-    return null;
-  }
+export const authConfig = readAuthConfig;
+export async function authClient() {
+  const config = authConfig();
+  if (!config) return null;
+  const jar = await cookies();
+  return createServerClient(config.url, config.key, {
+    cookieOptions: { name: "build-auth", path: "/", sameSite: "lax", secure: config.origin.startsWith("https:"), httpOnly: true },
+    cookies: {
+      getAll: () => jar.getAll(),
+      setAll(items) {
+        try { for (const { name, value, options } of items) jar.set(name, value, options); }
+        catch { /* The workspace proxy handles writes while rendering Server Components. */ }
+      },
+    },
+  });
 }
 
 export async function currentUser() {
-  const config = authConfig();
-  if (!config) return null;
-  const value = (await cookies()).get(config.sessionCookie)?.value;
-  return value ? readSession(value, config.sessionSecret) : null;
+  try {
+    const client = await authClient();
+    if (!client) return null;
+    const { data, error } = await client.auth.getUser();
+    if (error || !data.user) return null;
+    return { id: data.user.id, displayName: displayName(data.user.user_metadata?.display_name) };
+  } catch { return null; }
 }
