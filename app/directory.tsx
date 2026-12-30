@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Github, Search } from "lucide-react";
-import { categories, filterProjects, normalizeRepository, type CommunityProject } from "../lib/community";
+import { categories, filterProjects, normalizeProjectWebsite, normalizeRepository, type CommunityProject } from "../lib/community";
 
 export default function Directory({ projects }: { projects: CommunityProject[] }) {
   const [query, setQuery] = useState("");
@@ -20,6 +20,7 @@ export default function Directory({ projects }: { projects: CommunityProject[] }
         <div className="issues">
           {displayed.map((project) => {
             const repository = normalizeRepository(project.repository);
+            const website = normalizeProjectWebsite(project.website);
             if (!repository) return null;
             return (
               <article key={repository} className="issue directory-card">
@@ -29,6 +30,7 @@ export default function Directory({ projects }: { projects: CommunityProject[] }
                 <div className="directory-tags"><span>{project.category}</span><span>{project.license}</span></div>
                 <p className="project-stack">{project.stack}<br />Maintainer: @{project.maintainer}</p>
                 <div className="directory-links">
+                  {website && <a className="text-link" href={website} aria-label={`Visit ${project.name} website`}>Visit website <ArrowUpRight size={15} aria-hidden /></a>}
                   {project.infrastructure ? <Link className="text-link" href="/projects/devorbit-build">Project details <ArrowUpRight size={15} aria-hidden /></Link> : <a className="text-link" href={repository}>View repository <ArrowUpRight size={15} aria-hidden /></a>}
                   <a className="text-link" href={repository + "/issues"}>Issues <ArrowUpRight size={15} aria-hidden /></a>
                 </div>
