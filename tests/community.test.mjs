@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { approvedProjects, categories, filterProjects, normalizeRepository, projectSubmissionUrl } from "../lib/community.ts";
+import { approvedProjects, categories, filterProjects, normalizeProjectWebsite, normalizeRepository, projectSubmissionUrl } from "../lib/community.ts";
 
 test("project listings link only to public GitHub repository-shaped URLs", () => {
   assert.equal(normalizeRepository(" https://github.com/example/project/ "), "https://github.com/example/project");
@@ -24,6 +24,7 @@ test("approved directory validates entries and keeps Build optional", () => {
   for (const project of approvedProjects) {
     assert.ok(categories.includes(project.category));
     assert.ok(project.license && project.maintainer);
+    if (project.website) assert.ok(normalizeProjectWebsite(project.website));
   }
   assert.equal(approvedProjects.find((p) => p.name === "DevOrbit Build")?.infrastructure, true);
 });
@@ -42,5 +43,15 @@ test("OrbitChess is discoverable as a separate community project", () => {
   assert.equal(results[0].license, "MIT");
   assert.notEqual(results[0].infrastructure, true);
   assert.match(results[0].description, /Early development/);
+  assert.match(results[0].description, /Multiplayer is currently private testing/);
+  assert.equal(results[0].website, "https://chess.devorbit.co.za/");
+  assert.ok(filterProjects(approvedProjects, "chess.devorbit.co.za", "").includes(results[0]));
   assert.ok(filterProjects(approvedProjects, "WebRTC", "").includes(results[0]));
+});
+
+test("optional published site links use public HTTPS only", () => {
+  assert.equal(normalizeProjectWebsite("https://chess.devorbit.co.za/"), "https://chess.devorbit.co.za/");
+  for (const value of [undefined, "http://example.org", "https://127.0.0.1", "https://localhost", "https://machine.test.ts.net:8443", "https://machine.test.ts.net", "https://username:password@example.org", "https://example.org/?token=x", "javascript:alert(1)"]) {
+    assert.equal(normalizeProjectWebsite(value), null, String(value));
+  }
 });
